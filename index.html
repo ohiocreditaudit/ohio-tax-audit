@@ -73,19 +73,17 @@ h1{font-family:var(--disp);font-weight:680;font-size:clamp(30px,5vw,50px);
   font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
 .tile .v.accent{color:var(--accent)}
 .tile .m{font-size:12px;color:var(--ink2);margin-top:5px}
-.toggles{display:flex;gap:6px;margin:6px 0 0;flex-wrap:nowrap}
-.toggles button{font-family:var(--body);font-size:11.5px;font-weight:500;flex:1 1 0;min-width:0;
-  white-space:nowrap;text-align:center;
-  border:1px solid var(--border);background:transparent;color:var(--ink2);
-  padding:8px 4px;border-radius:999px;cursor:pointer;transition:all .18s}
-.toggles button:hover{border-color:var(--border-strong);color:var(--ink)}
-.toggles button.on{background:var(--accent);color:#1A120D;border-color:transparent;
-  font-weight:600;box-shadow:0 0 26px rgba(249,164,116,.22)}
-.toggles button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.leftcol{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.mapbox{border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:14px;background:var(--panel);
+.toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;
+  background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px}
+.toggles button{min-height:40px;border:0;border-radius:999px;font:600 12.5px var(--body);
+  color:var(--ink2);background:transparent;cursor:pointer;white-space:nowrap;padding:0 6px;
+  transition:background .18s,color .18s}
+.toggles button:hover{color:var(--ink)}
+.toggles button.on{background:var(--accent);color:#fff}
+.toggles button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+.mapbox{flex:999 1 560px;min-width:0;display:flex;border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:12px;background:var(--panel);
   box-shadow:var(--card-shadow)}
 svg{width:100%;height:auto;display:block}
 path[data-name]{fill:var(--nodata);stroke:var(--nodata-line);stroke-width:.7;cursor:default}
@@ -99,16 +97,62 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
   pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3.2px}
 .cname{font-size:9.5px;fill:var(--ink2);pointer-events:none;text-anchor:middle;
   paint-order:stroke;stroke:#fff;stroke-width:2.6px;font-weight:600}
-.rightcol{flex:0 1 340px;display:flex;flex-direction:column;gap:14px}
+.rightcol{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .panel{background:var(--panel);border:1px solid var(--border);
   border-radius:var(--radius-lg);padding:22px;min-height:120px;
   box-shadow:var(--card-shadow);transition:border-color .2s}
 .panel:hover{border-color:var(--border-strong)}
-#panel{min-height:200px}
-.stwide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 30px;align-items:start}
-.stwide .note{margin-top:6px}
-@media (max-width:720px){.stwide{grid-template-columns:1fr}}
-.panel h2{font-family:var(--disp);font-size:18px;font-weight:620;
+#panel{min-height:200px;flex:1 1 auto;display:flex;flex-direction:column}
+.hdr{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.hdr>div{flex:1 1 520px;min-width:0}
+.hdr .disc{flex:0 1 360px;margin:0}
+.strip{margin:20px 0 16px;background:var(--panel);border:1px solid var(--border);
+  border-radius:28px;padding:18px 20px;box-shadow:var(--card-shadow)}
+.striptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 16px;margin-bottom:14px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6E665F}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tiers>span{font-size:12px;color:#6E665F}
+.tierbtn{min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;font:600 13px var(--body);
+  background:var(--panel);color:var(--ink2);border:1px solid var(--border-strong);transition:all .16s}
+.tierbtn[aria-pressed="true"]{background:#FFF4EC;color:#9A3412;border-color:var(--accent)}
+.tierbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.scell{background:var(--bg);border-radius:20px;padding:16px 18px}
+.scell .k{font-size:12px;color:var(--ink2)}
+.scell .v{font-family:var(--disp);font-weight:700;font-size:28px;margin-top:6px;line-height:1.15;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.scell .v.accent{color:var(--accent)}
+.scell .m{font-size:12px;color:#6E665F}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.backbtn{font:600 12px var(--body);color:var(--accent);background:none;border:0;padding:12px 0;cursor:pointer;white-space:nowrap}
+.backbtn:hover{color:#9A3412}
+.hl{background:#FFF4EC;border-radius:20px;padding:16px;margin:0 0 6px}
+.hl .k{font-size:12px;color:var(--ink2)}
+.hl .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
+.hl .big{font-family:var(--disp);font-weight:700;font-size:34px;color:var(--accent);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.hl .usd{font-family:var(--mono);font-weight:600;font-size:15px}
+.hl .m{font-size:12px;color:#6E665F}
+.tbar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:12px;background:var(--nodata)}
+.tbar i{display:block}
+.tlab{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink2);margin-top:6px}
+.pfoot{margin-top:auto;padding-top:6px}
+.prompt{margin-top:auto;padding:14px 16px;border:1px dashed var(--border-strong);border-radius:18px;
+  color:var(--ink2);font-size:13px}
+.prompt b{color:var(--ink)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.why>div{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:20px 22px;
+  box-shadow:var(--card-shadow)}
+.why .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+.why h3{font-family:var(--disp);font-size:18px;margin:8px 0 6px}
+.why p{color:var(--ink2);margin:0}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px;margin-top:16px;
+  background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:18px 22px}
+.defs b{display:flex;align-items:center;gap:8px}
+.defs b i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.defs p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.panel h2{font-family:var(--disp);font-size:22px;font-weight:680;
   letter-spacing:-.01em;margin-bottom:3px}
 .panel .tag{font-family:var(--mono);font-size:11px;color:var(--muted);
   margin-bottom:14px;letter-spacing:.02em}
@@ -182,8 +226,9 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
 .pmframe{display:block;width:100%;height:600px;border:1px solid var(--border);
   border-radius:20px;background:#FAF8F5}
 @media (max-width:640px){.pmframe{height:440px}.pmcard{padding:16px 14px 10px}}
-.homeframe{display:block;width:100%;height:640px;border:none;border-radius:20px;background:#FAF8F5}
-@media (max-width:640px){.homeframe{height:460px}}
+.homeframe{display:block;width:100%;height:auto;min-height:640px;flex:1 1 auto;border:none;border-radius:20px;background:#FAF8F5}
+@media (max-width:640px){.homeframe{min-height:460px}}
+.homeframe.mapfull{min-height:0}
 .homeframe.mapfull{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1000;
   border-radius:0;background:#FAF8F5}
 .lockscroll{overflow:hidden}
@@ -207,32 +252,45 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
 }
 .foot{color:var(--muted);font-size:11px;margin-top:26px;text-align:center;
   font-family:var(--mono);letter-spacing:.02em}
-@media (max-width:900px){.rightcol{flex:1 1 100%;max-width:none}
-  .leftcol{display:contents}.mapbox{flex:1 1 100%;order:1}.rightcol{order:2}
-  #statepanel{flex:1 1 100%;order:3}}
+@media (max-width:900px){.rightcol{flex:1 1 100%;max-width:none}}
 @media (max-width:720px){.statstrip{grid-template-columns:repeat(2,1fr)}
   body{padding:12px 12px}.panel,.mapbox{border-radius:var(--radius)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="page">
-<header>
+<header class="hdr">
+  <div>
   <span class="eyebrow">Ohio Dept. of Taxation &middot; ORC 323.152(B)</span>
   <h1>Ohio Owner-Occupancy Credit Audit</h1>
   <p class="lede">Ohio gives homeowners a <b>2.5% tax break</b> on the one house they
-  live in, but some owners are getting it on <b>multiple</b>.</p>
-  <p class="disc">Built from public auditor records. Our matching flagged properties
-  are worth a look, but some flags may be incorrect.</p>
+  live in. Some owners are getting it on <b>more than one</b>.</p>
+  </div>
+  <p class="disc">Built from public auditor records in 52 counties. Click any county to
+  see its numbers and download its records; zoom in for individual homes. A flag is a
+  lead worth checking, not proof. Some flags will be wrong.</p>
 </header>
-<div class="statstrip"><div class="tile"><div class="k">Counties loaded</div><div class="v">52</div><div class="m">counties with data</div></div><div class="tile"><div class="k">Extra credit / yr, one county</div><div class="v accent">$2,000,145</div><div class="m">same name, 2+ homes in a county</div></div><div class="tile"><div class="k">Strong cross-county leads</div><div class="v accent">12,814</div><div class="m">same owner in two counties</div></div><div class="tile"><div class="k">Company-owned credit / yr</div><div class="v accent">$2,025,629</div><div class="m">held by an LLC or corporation</div></div></div>
-<div class="wrap">
-  <div class="leftcol">
-    <div class="mapbox">
-      <iframe class="homeframe" src="map.html?embed=1" title="Ohio parcel map"></iframe>
+<section class="strip" aria-label="Statewide totals">
+  <div class="striptop">
+    <div class="kicker">Statewide &middot; tax year 2025</div>
+    <div class="tiers"><span>Count matches that are</span>
+      <button type="button" class="tierbtn" data-tier="A" aria-pressed="true">Strong</button>
+      <button type="button" class="tierbtn" data-tier="L" aria-pressed="false">Likely</button>
+      <button type="button" class="tierbtn" data-tier="B" aria-pressed="false">Weak</button>
     </div>
-    <div class="panel" id="statepanel"></div>
+  </div>
+  <div class="sgrid">
+    <div class="scell"><div class="k">Same name, 2+ homes in one county</div><div class="v accent" id="sOwners">11,328</div><div class="m">owners &middot; <span id="sShow">Strong</span></div></div>
+    <div class="scell"><div class="k">Extra credit per year</div><div class="v accent" id="sUsd">$651,178</div><div class="m">if each owner keeps their priciest home</div></div>
+    <div class="scell"><div class="k">Same owner in two counties</div><div class="v">12,814</div><div class="m">strong leads, address also lines up</div></div>
+    <div class="scell"><div class="k">Held by an LLC or corporation</div><div class="v">$2,025,629</div><div class="m">credit per year &middot; 17,983 homes</div></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="mapbox">
+    <iframe class="homeframe" src="map.html?embed=1" title="Ohio parcel map"></iframe>
   </div>
   <div class="rightcol">
-    <div class="toggles">
+    <div class="toggles" role="group" aria-label="Map view">
       <button data-mode="incounty" class="on">Same county</button>
       <button data-mode="cross">Across counties</button>
       <button data-mode="entity">Company-owned</button>
@@ -240,21 +298,20 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
     <div class="panel" id="panel"></div>
   </div>
 </div>
-<details class="more">
-  <summary>How the credit slips through, and what this site checks</summary>
-  <p>It slips through in three ways. Inside a county, the auditor holds the whole
-  roll, so the same name credited on two homes simply shouldn't happen. Across
-  county lines there is no check at all: you sign a form saying you don't claim it
-  anywhere else, and the 88 auditors never compare rolls. And a company or trust
-  can hold the credit only when the proper paperwork is on file for the person
-  actually living there.</p>
-  <p>This site reads the public credit rolls from 52 counties and flags all three:
-  the same name credited twice in one county, the same name credited in two
-  counties, and company-owned homes that owe a paperwork check. <b>Click</b> any
-  county on the map to see its records and download the list; zoom in and the
-  counties become individual homes. Gray counties aren't loaded yet. This site is
-  not affiliated with the State of Ohio, county auditors or tax agencies.</p>
-</details>
+<section class="why">
+  <div><div class="n">01 &middot; SAME COUNTY</div><h3>Shouldn't happen at all</h3>
+    <p>The auditor holds the whole county roll, so one name credited on two homes in the same county should be caught.</p></div>
+  <div><div class="n">02 &middot; ACROSS COUNTIES</div><h3>Nobody checks</h3>
+    <p>You sign a form saying you don't claim it anywhere else. Ohio's 88 county auditors never compare their lists.</p></div>
+  <div><div class="n">03 &middot; COMPANY-OWNED</div><h3>Needs a paperwork check</h3>
+    <p>An LLC or trust can hold the credit only with paperwork on file for the person who actually lives there.</p></div>
+</section>
+<section class="defs" aria-label="Match strength">
+  <div><b><i style="background:#C2410C"></i>Strong</b><p>The name matches and something else lines up, like a shared mailing address or co-owner.</p></div>
+  <div><b><i style="background:#F59E6B"></i>Likely</b><p>Only the name matches, but few people share it, so it is probably one owner.</p></div>
+  <div><b><i style="background:#D6CFC7"></i>Weak</b><p>Only the name matches and it is common. Three John Smiths may be three people.</p></div>
+  <div><b>5 years back</b><p>Ohio can correct up to 5 past years plus the current one. Gray counties on the map aren't loaded yet.</p></div>
+</section>
 <footer class="foot">an independent project, not affiliated with the State of Ohio or any county auditor or tax agency &middot; tax year 2025 &middot; owner names on parcel cards come from public county records &middot; dollars are county figures or estimates &middot; <a href="privacy.html" style="color:inherit">privacy &amp; data</a></footer>
 </div>
 <script>
@@ -263,7 +320,7 @@ const MODES={
  cross:{label:"Same name, different counties",metric:"cross",usd:"cross_usd",
    desc:"The same name getting the credit here and in another Ohio county at the same time. Only counts matches where an address also lines up, so these are the strong leads."},
  incounty:{label:"Same name, same county",metric:"incounty",usd:"incounty_usd",
-   desc:"The same name getting the credit on two or more homes inside one county. Matched on name alone, so check each one. Franklin has a closer audit; see its panel."},
+   desc:"The same name getting the credit on two or more homes inside one county. Use the Strong, Likely and Weak buttons above to choose which matches count."},
  entity:{label:"Company-owned homes",metric:"entity",usd:"entity_usd",
    desc:"Homes getting the credit while owned by a company (LLC, partnership, or corporation) instead of a person."}};
 let mode="incounty";
@@ -281,152 +338,81 @@ function paint(){
     b.classList.toggle("on",b.dataset.mode===mode));
 }
 
-// Per-mode tier layout: the count label, the dollar fields, and the count
-// noun. Tier meanings are shared; each tier's numbers live in DATA.state.
-const TIERCFG={
-  incounty:{noun:"owners",count:"Duplicate owners",
-    dollars:[["keepMax","excess if priciest home kept"],
-             ["keepMin","excess if cheapest home kept"]],
-    dollarsC:[["total","credit these companies get"],
-              ["keepMax","excess even if each keeps one credit"]],
-    labelC:"Company or trust on several homes"},
-  cross:{noun:"owners",count:"Duplicate owners",
-    dollars:[["measured","measured excess (cheaper home kept)"],
-             ["potential","one-sided potential (partner unpriced)"]]},
-  entity:{noun:"parcels",count:"Parcels with the credit",
-    dollars:[["usd","annual credit dollars"]]}};
-const TIERLABEL={A:"Strong: more than the name matches",
-                 L:"Likely: a rare name, probably one person",
-                 B:"Weak: only the name matches",
-                 C:"Company-owned"};
-const TIERWORD={A:"Strong",L:"Likely",B:"Weak",C:"Company"};
-const TIERS=["A","L","B","C"];
-// Which tiers are summed into the total, remembered separately per view.
-// People views start on Strong; the company view only has Company data,
-// so it starts (and stays) there instead of showing an empty Strong total.
-const tierOn={
-  incounty:{A:true,L:false,B:false,C:false},
-  cross:{A:true,L:false,B:false,C:false},
-  entity:{A:false,L:false,B:false,C:true}};
+const TIERWORD={A:"Strong",L:"Likely",B:"Weak"};
+const TCOLOR={A:"#C2410C",L:"#F59E6B",B:"#D6CFC7"};
+const TIERS=["A","L","B"];
+// Which match levels count, shared by the statewide strip and the county panel.
+const tierOn={incounty:{A:true,L:false,B:false}};
+const onTiers=()=>TIERS.filter(t=>tierOn.incounty[t]);
+const showing=()=>{const o=onTiers();return o.length?o.map(t=>TIERWORD[t]).join(" + "):"none selected";};
+function stateSum(){
+  const st=DATA.state.incounty;let n=0,u=0;
+  for(const t of onTiers()){n+=st[t].n;u+=st[t].keepMax;}
+  return [n,u];
+}
 
 function renderState(){
-  const cfg=TIERCFG[mode], st=DATA.state[mode];
-  // A tier is real for this view only if it has a count or any dollars.
-  const tierHas=t=>{
-    const d=st[t];
-    if(!d)return false;
-    const dl=(t==="C"&&cfg.dollarsC)||cfg.dollars;
-    return !!d.n||dl.some(([f])=>d[f]);
-  };
-  // Per-tier breakdown (always shown so each tier's size is visible).
-  let breakdown="";
-  for(const t of TIERS){
-    if(!tierHas(t))continue;
-    const d=st[t];
-    const dl=(t==="C"&&cfg.dollarsC)||cfg.dollars; // company rows read differently
-    const lbl=(t==="C"&&cfg.labelC)||TIERLABEL[t];
-    breakdown+=`<div class="tierhead">${lbl}</div>
-      <div class="stat sub2"><span>${cfg.count}</span><b>${fmt(d.n)}</b></div>`;
-    for(const [f,lab] of dl){
-      if(d[f]===undefined)continue;
-      breakdown+=`<div class="stat sub2"><span>&nbsp;&nbsp;${lab}</span><b>${usd(d[f])}/yr</b></div>`;
-    }
-  }
-  // Checkbox row - only tiers this view has.
-  let boxes="";
-  for(const t of TIERS){
-    if(!tierHas(t))continue;
-    boxes+=`<label class="tierbox"><input type="checkbox" data-tier="${t}"${tierOn[mode][t]?" checked":""}> ${TIERWORD[t]}</label>`;
-  }
-  // Combined total over the checked tiers. When only Company is checked,
-  // use its own dollar labels (the keep-a-home framing fits people, not
-  // companies).
-  const on=TIERS.filter(t=>tierOn[mode][t]&&tierHas(t));
-  const dlTot=(on.length===1&&on[0]==="C"&&cfg.dollarsC)?cfg.dollarsC:cfg.dollars;
-  let tn=0; const tsum={};
-  for(const [f] of dlTot)tsum[f]=0;
-  for(const t of on){
-    tn+=st[t].n;
-    for(const [f] of dlTot)if(st[t][f]!==undefined)tsum[f]+=st[t][f];
-  }
-  let totrows=`<div class="stat totrow"><span>${cfg.count}</span><b>${fmt(tn)}</b></div>`;
-  for(const [f,lab] of dlTot)
-    totrows+=`<div class="stat totrow"><span>${lab}</span><b>${usd(tsum[f])}/yr</b></div>`;
-  $("#statepanel").innerHTML=`<h2>Statewide total</h2>
-   <div class="tag">counties with a published credit flag &middot; dollars are county figures or estimates</div>
-   <div class="stwide"><div>
-   <div class="tierrow"><span class="tierlbl">Include</span>${boxes}</div>
-   <div class="tiertot">Showing: ${on.length?on.map(t=>TIERWORD[t]).join(" + "):"none"}</div>
-   ${totrows}
-   <details class="tierdetail"><summary>Break it down</summary>${breakdown||'<div class="note">Nothing in any group for this view.</div>'}</details>
-   </div><div class="note"><b>Strong</b> = something beyond the name lines up, like a shared mailing address or co-owner. <b>Likely</b> = only the name matches, but few people share that name, so it is probably one owner. <b>Weak</b> = only the name matches and many people share it, so some of these are different people. <b>Company</b> = the same company, or the same trust, credited on two or more homes in one county. A single trust can legally hold the credit for the person who lives there, but one trust with several credited homes needs a look. Ohio can go back and correct up to 5 past years plus the current one.</div></div>`;
-  $("#statepanel").querySelectorAll("input[data-tier]").forEach(cb=>
-    cb.addEventListener("change",()=>{tierOn[mode][cb.dataset.tier]=cb.checked;renderState();
-      if(mode==="incounty"&&pinned)panelFor(pinned);}));
+  const [n,u]=stateSum();
+  $("#sOwners").textContent=fmt(n);
+  $("#sUsd").textContent=usd(u);
+  $("#sShow").textContent=showing();
+  document.querySelectorAll(".tierbtn").forEach(b=>
+    b.setAttribute("aria-pressed",tierOn.incounty[b.dataset.tier]?"true":"false"));
 }
 
 function panelDefault(){
-  const M=MODES[mode];
-  let tot=0,totUsd=0,n=0;
-  for(const c of Object.values(counties)){tot+=c[M.metric];totUsd+=c[M.usd];n++;}
-  if(mode==="cross"){tot=DATA.crossTotal.groups;totUsd=DATA.crossTotal.usd;}
+  const M=MODES[mode];let big,sub="",lbl;
+  if(mode==="incounty"){const [n,u]=stateSum();big=fmt(n);sub=usd(u)+"/yr";
+    lbl=`owners &middot; extra credit &middot; ${showing()}`;}
+  else if(mode==="cross"){big=fmt(DATA.crossTotal.groups);lbl="strong leads, address also lines up";}
+  else{const e=DATA.state.entity.C;big=fmt(e.n);sub=usd(e.usd)+"/yr";lbl="homes &middot; credit per year";}
   $("#panel").innerHTML=`<h2>${M.label}</h2>
-   <div class="tag">${n} counties loaded &middot; statewide view</div>
-   <div class="stat"><span>${mode==="cross"?"People found statewide":"Total in loaded counties"}</span><b>${fmt(tot)}</b></div>
-   <div class="stat"><span>${mode==="cross"?"Extra credit per year":"Credit dollars per year"}</span><b>${usd(totUsd)}</b></div>
+   <div class="tag">${Object.keys(counties).length} counties loaded &middot; statewide view</div>
+   <div class="hl"><div class="row"><div class="big">${big}</div>${sub?`<div class="usd">${sub}</div>`:""}</div>
+     <div class="m">${lbl}</div></div>
    <div class="note">${M.desc}</div>
-   <div class="legend"><span class="grad"></span><span>fewer &rarr; more</span></div>
-   <div class="legend"><span class="chip"></span><span>no data loaded</span></div>`;
+   <div class="prompt"><b>Click any county</b> on the map to see its numbers and download its records.</div>`;
+}
+
+function bindBack(){
+  const b=$("#backbtn");
+  if(b)b.addEventListener("click",()=>{pinned=null;panelDefault();});
 }
 
 function panelFor(name){
   const c=counties[name];
-  if(!c){$("#panel").innerHTML=`<h2>${name} County</h2>
+  const head=`<div class="phead"><h2>${name} County</h2><button type="button" class="backbtn" id="backbtn">Back to statewide</button></div>`;
+  if(!c){$("#panel").innerHTML=`${head}
     <div class="tag">no data loaded</div>
-    <div class="note">This county's parcel and credit data has not been collected yet. Bulk availability varies by county.</div>`;return;}
-  const M=MODES[mode];
+    <div class="note">This county's parcel and credit data has not been collected yet. Bulk availability varies by county.</div>`;bindBack();return;}
   let extra="";
-  if(name==="Franklin"&&mode==="incounty")
-    extra=`<div class="note">Franklin has a closer audit (tested against the Jan. 1 ownership date, rentals removed): 5,452 owners, about $556k/yr in extra credits.</div>`;
   if(c.flagOnly&&c.claimants)
     extra+=`<div class="note">This county says which homes get the credit but not the dollar amount, so dollars show as $0.</div>`;
   if(c.roll&&!c.claimants)
     extra+=`<div class="note">This county doesn't publish the credit flag, only who owns what. We use it to show where a person also owns a home in another county.</div>`;
-  const tag=c.claimants?`${fmt(c.claimants)} homes getting the credit${c.dollars?" &middot; "+usd(c.dollars)+"/yr":""}`:`${fmt(c.roll)} properties on the ownership roll (no credit flag)`;
-  const dl=c.dlx?`<a class="dlbtn" href="${c.dlx}" download><svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg>Download ${name} records &middot; ${fmt(c.dlrows)} rows (Excel)</a>
-   <a class="dlcsv" href="${c.dl}" download>or download as CSV</a>
-   <div class="disclaimer"><b>This is a starting list, not proof.</b> A home can be here for innocent reasons: the credit is always a year behind, so a home that just sold may still show the old owner's credit; two people can share a name; and a trust, LLC, or life estate can legally hold the credit with the right paperwork on file. Look each one up on the county auditor's website before contacting anyone.</div>`:"";
-  const pin=pinned===name?`<div class="pinhint">Selected on the map</div>`:"";
-  // Same-county duplicates follow the Strong / Likely / Weak boxes (shared
-  // with the statewide panel's same-county view) instead of always adding
-  // all three.
-  const ict=c.inct, ion=["A","L","B"].filter(t=>tierOn.incounty[t]);
-  let icN=c.incounty, icU=c.incounty_usd, icBoxes="", icShow="";
-  if(ict){
-    icN=0;icU=0;
-    for(const t of ion){icN+=ict[t][0];icU+=ict[t][1];}
-    for(const t of ["A","L","B"]){
-      if(!ict[t][0])continue;
-      icBoxes+=`<label class="tierbox"><input type="checkbox" data-ctier="${t}"${tierOn.incounty[t]?" checked":""}> ${TIERWORD[t]} ${fmt(ict[t][0])}</label>`;
-    }
-    icShow=` <span style="color:var(--muted);font-weight:400">(${ion.length?ion.map(t=>TIERWORD[t]).join(" + "):"none"})</span>`;
+  const tag=c.claimants?`${fmt(c.claimants)} homes get the credit${c.dollars?" &middot; "+usd(c.dollars)+"/yr":""}`:`${fmt(c.roll)} properties on the ownership roll (no credit flag)`;
+  let hl="";
+  if(c.claimants){
+    const ict=c.inct||{A:[c.incounty,c.incounty_usd],L:[0,0],B:[0,0]};
+    let n=0,u=0;for(const t of onTiers()){n+=ict[t][0];u+=ict[t][1];}
+    const all=TIERS.reduce((a,t)=>a+ict[t][0],0)||1;
+    const bar=TIERS.map(t=>`<i style="width:${(ict[t][0]/all*100).toFixed(1)}%;background:${TCOLOR[t]}"></i>`).join("");
+    const lab=TIERS.map(t=>`<span>${TIERWORD[t]} ${fmt(ict[t][0])}</span>`).join("");
+    hl=`<div class="hl"><div class="k">Same name, 2+ homes in ${name}</div>
+      <div class="row"><div class="big">${fmt(n)}</div><div class="usd">${usd(u)}/yr</div></div>
+      <div class="m">owners &middot; extra credit &middot; ${showing()}</div>
+      <div class="tbar">${bar}</div><div class="tlab">${lab}</div></div>`;
   }
-  $("#panel").innerHTML=`<h2>${name} County</h2>
-   <div class="tag">${tag}</div>${pin}
-   <div class="stat"><span>${MODES.incounty.label}${icShow}</span><b>${fmt(icN)}</b></div>
-   <div class="stat"><span>&nbsp;&nbsp;excess $/yr</span><b>${usd(icU)}</b></div>
-   ${icBoxes?`<div class="tierrow"><span class="tierlbl">Include</span>${icBoxes}</div>`:""}
-   <div class="stat"><span>${MODES.cross.label}</span><b>${fmt(c.cross)}</b></div>
-   <div class="stat"><span>&nbsp;&nbsp;credit $ in those groups</span><b>${usd(c.cross_usd)}</b></div>
-   <div class="stat"><span>${MODES.entity.label}</span><b>${fmt(c.entity)}</b></div>
-   <div class="stat"><span>&nbsp;&nbsp;credit $/yr</span><b>${usd(c.entity_usd)}</b></div>
-   ${extra}${dl}`;
-  $("#panel").querySelectorAll("input[data-ctier]").forEach(cb=>
-    cb.addEventListener("change",()=>{
-      tierOn.incounty[cb.dataset.ctier]=cb.checked;
-      panelFor(name);
-      if(mode==="incounty")renderState();
-    }));
+  const rows=`<div class="stat"><span>Same owner, another county</span><b>${fmt(c.cross)}</b></div>
+   <div class="stat"><span>Company-owned homes</span><b>${fmt(c.entity)}</b></div>
+   <div class="stat"><span>Their credit per year</span><b>${usd(c.entity_usd)}</b></div>`;
+  const dl=c.dlx?`<div class="pfoot"><a class="dlbtn" href="${c.dlx}" download><svg viewBox="0 0 24 24"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 20h16"/></svg>Download ${fmt(c.dlrows)} ${name} records (Excel)</a>
+   <a class="dlcsv" href="${c.dl}" download>or download as CSV</a>
+   <div class="disclaimer"><b>This is a starting list, not proof.</b> A home can be here for innocent reasons: the credit is always a year behind, so a home that just sold may still show the old owner's credit; two people can share a name; and a trust, LLC, or life estate can legally hold the credit with the right paperwork on file. Look each one up on the county auditor's website before contacting anyone.</div></div>`:"";
+  $("#panel").innerHTML=`${head}
+   <div class="tag">${tag}</div>
+   ${hl}${rows}${extra}${dl}`;
+  bindBack();
 }
 
 window.addEventListener("message",e=>{
@@ -442,6 +428,13 @@ window.addEventListener("message",e=>{
   pinned=name;
   panelFor(name);
 });
+
+document.querySelectorAll(".tierbtn").forEach(b=>
+  b.addEventListener("click",()=>{
+    const t=b.dataset.tier;tierOn.incounty[t]=!tierOn.incounty[t];
+    renderState();
+    if(pinned)panelFor(pinned);else panelDefault();
+  }));
 
 document.querySelectorAll(".toggles button").forEach(b=>
   b.addEventListener("click",()=>{mode=b.dataset.mode;paint();}));
