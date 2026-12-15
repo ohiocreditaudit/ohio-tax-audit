@@ -83,7 +83,8 @@ h1{font-family:var(--disp);font-weight:680;font-size:clamp(30px,5vw,50px);
   font-weight:600;box-shadow:0 0 26px rgba(249,164,116,.22)}
 .toggles button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.mapbox{flex:1 1 460px;border:1px solid var(--border);
+.leftcol{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.mapbox{border:1px solid var(--border);
   border-radius:var(--radius-lg);padding:14px;background:var(--panel);
   box-shadow:var(--card-shadow)}
 svg{width:100%;height:auto;display:block}
@@ -104,6 +105,9 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
   box-shadow:var(--card-shadow);transition:border-color .2s}
 .panel:hover{border-color:var(--border-strong)}
 #panel{min-height:200px}
+.stwide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 30px;align-items:start}
+.stwide .note{margin-top:6px}
+@media (max-width:720px){.stwide{grid-template-columns:1fr}}
 .panel h2{font-family:var(--disp);font-size:18px;font-weight:620;
   letter-spacing:-.01em;margin-bottom:3px}
 .panel .tag{font-family:var(--mono);font-size:11px;color:var(--muted);
@@ -203,7 +207,9 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
 }
 .foot{color:var(--muted);font-size:11px;margin-top:26px;text-align:center;
   font-family:var(--mono);letter-spacing:.02em}
-@media (max-width:900px){.rightcol{flex:1 1 100%;max-width:none}}
+@media (max-width:900px){.rightcol{flex:1 1 100%;max-width:none}
+  .leftcol{display:contents}.mapbox{flex:1 1 100%;order:1}.rightcol{order:2}
+  #statepanel{flex:1 1 100%;order:3}}
 @media (max-width:720px){.statstrip{grid-template-columns:repeat(2,1fr)}
   body{padding:12px 12px}.panel,.mapbox{border-radius:var(--radius)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -219,8 +225,11 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
 </header>
 <div class="statstrip"><div class="tile"><div class="k">Counties loaded</div><div class="v">52</div><div class="m">counties with data</div></div><div class="tile"><div class="k">Extra credit / yr, one county</div><div class="v accent">$2,000,145</div><div class="m">same name, 2+ homes in a county</div></div><div class="tile"><div class="k">Strong cross-county leads</div><div class="v accent">12,814</div><div class="m">same owner in two counties</div></div><div class="tile"><div class="k">Company-owned credit / yr</div><div class="v accent">$2,025,629</div><div class="m">held by an LLC or corporation</div></div></div>
 <div class="wrap">
-  <div class="mapbox">
-    <iframe class="homeframe" src="map.html?embed=1" title="Ohio parcel map"></iframe>
+  <div class="leftcol">
+    <div class="mapbox">
+      <iframe class="homeframe" src="map.html?embed=1" title="Ohio parcel map"></iframe>
+    </div>
+    <div class="panel" id="statepanel"></div>
   </div>
   <div class="rightcol">
     <div class="toggles">
@@ -229,7 +238,6 @@ path[data-name].partner{stroke:var(--accent2);stroke-width:1.6}
       <button data-mode="entity">Company-owned</button>
     </div>
     <div class="panel" id="panel"></div>
-    <div class="panel" id="statepanel"></div>
   </div>
 </div>
 <details class="more">
@@ -346,11 +354,12 @@ function renderState(){
     totrows+=`<div class="stat totrow"><span>${lab}</span><b>${usd(tsum[f])}/yr</b></div>`;
   $("#statepanel").innerHTML=`<h2>Statewide total</h2>
    <div class="tag">counties with a published credit flag &middot; dollars are county figures or estimates</div>
+   <div class="stwide"><div>
    <div class="tierrow"><span class="tierlbl">Include</span>${boxes}</div>
    <div class="tiertot">Showing: ${on.length?on.map(t=>TIERWORD[t]).join(" + "):"none"}</div>
    ${totrows}
    <details class="tierdetail"><summary>Break it down</summary>${breakdown||'<div class="note">Nothing in any group for this view.</div>'}</details>
-   <div class="note"><b>Strong</b> = something beyond the name lines up, like a shared mailing address or co-owner. <b>Likely</b> = only the name matches, but few people share that name, so it is probably one owner. <b>Weak</b> = only the name matches and many people share it, so some of these are different people. <b>Company</b> = the same company, or the same trust, credited on two or more homes in one county. A single trust can legally hold the credit for the person who lives there, but one trust with several credited homes needs a look. Ohio can go back and correct up to 5 past years plus the current one.</div>`;
+   </div><div class="note"><b>Strong</b> = something beyond the name lines up, like a shared mailing address or co-owner. <b>Likely</b> = only the name matches, but few people share that name, so it is probably one owner. <b>Weak</b> = only the name matches and many people share it, so some of these are different people. <b>Company</b> = the same company, or the same trust, credited on two or more homes in one county. A single trust can legally hold the credit for the person who lives there, but one trust with several credited homes needs a look. Ohio can go back and correct up to 5 past years plus the current one.</div></div>`;
   $("#statepanel").querySelectorAll("input[data-tier]").forEach(cb=>
     cb.addEventListener("change",()=>{tierOn[mode][cb.dataset.tier]=cb.checked;renderState();
       if(mode==="incounty"&&pinned)panelFor(pinned);}));
